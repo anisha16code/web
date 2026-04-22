@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script src="config.js"></script>
+  <script src="js/config-loader.js"></script>
+</head>
+<body>
+
+  <div id="site-nav-placeholder"></div>
+
+  <main>
+    <!-- Hero -->
+    <section id="hero-section"></section>
+
+    <!-- Services list -->
+    <section id="services-section">
+      <div class="container">
+        <div id="services-list"></div>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section id="process-section" style="background:var(--color-surface);border-top:1px solid var(--color-border);border-bottom:1px solid var(--color-border)">
+      <div class="container">
+        <div id="process-header"></div>
+        <div id="process-steps"></div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section id="cta-section"></section>
+  </main>
+
+  <div id="site-footer-placeholder"></div>
+
+  <script>
+    SiteLoader.init("services.html", "Services");
+
+    const S = window.SITE_CONFIG.services;
+
+    /* Hero */
+    document.getElementById("hero-section").innerHTML = SiteLoader.pageHero(S.hero);
+
+    /* Services list */
+    document.getElementById("services-list").innerHTML = `
+      <div style="display:flex;flex-direction:column;gap:1.5rem">
+        ${S.list.map(svc => `
+          <div class="service-full-card fade-up">
+            <div class="service-icon-wrap">${svc.icon}</div>
+            <div class="service-body">
+              <h3>${svc.title}</h3>
+              <p>${svc.description}</p>
+              <div class="service-features">
+                ${svc.features.map(f => `<span class="service-feature">${f}</span>`).join("")}
+              </div>
+              <div class="service-price">${svc.price}</div>
+            </div>
+          </div>`).join("")}
+      </div>`;
+
+    /* Process */
+    const pr = S.process;
+    document.getElementById("process-header").innerHTML = SiteLoader.sectionHeader({
+      badge: pr.badge,
+      heading: pr.heading,
+    });
+    document.getElementById("process-steps").innerHTML = `
+      <div class="grid-2" style="gap:3rem">
+        ${pr.steps.map(step => `
+          <div class="process-step fade-up">
+            <div class="step-number">${step.number}</div>
+            <div class="step-content">
+              <h3>${step.title}</h3>
+              <p>${step.description}</p>
+            </div>
+          </div>`).join("")}
+      </div>`;
+
+    /* CTA */
+    document.getElementById("cta-section").innerHTML = SiteLoader.ctaSection(window.SITE_CONFIG.home.cta);
+  </script>
+
+</body>
+</html>

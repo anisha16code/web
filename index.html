@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script src="config.js"></script>
+  <script src="js/config-loader.js"></script>
+</head>
+<body>
+
+  <div id="site-nav-placeholder"></div>
+
+  <main>
+
+    <!-- Hero -->
+    <section class="page-hero hero-gradient" id="hero-section" style="padding-bottom:0">
+      <div class="container fade-up" id="hero-content"></div>
+    </section>
+
+    <!-- Stats -->
+    <div id="stats-section"></div>
+
+    <!-- Services -->
+    <section id="services-section">
+      <div class="container">
+        <div id="services-header"></div>
+        <div id="services-grid"></div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials-section" style="background:var(--color-surface);border-top:1px solid var(--color-border);border-bottom:1px solid var(--color-border)">
+      <div class="container">
+        <div id="testimonials-header"></div>
+        <div id="testimonials-grid"></div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section id="cta-section"></section>
+
+  </main>
+
+  <div id="site-footer-placeholder"></div>
+
+  <script>
+    SiteLoader.init("index.html");
+
+    const C   = window.SITE_CONFIG;
+    const h   = C.home;
+    const hero = h.hero;
+
+    /* Hero */
+    const heroCtaHTML = `
+      <div class="flex gap-3 fade-up fade-up-delay-2" style="justify-content:center;flex-wrap:wrap;margin-top:2rem">
+        <a href="${hero.ctaPrimary.href}" class="btn btn-primary">${hero.ctaPrimary.label} →</a>
+        <a href="${hero.ctaSecondary.href}" class="btn btn-ghost">${hero.ctaSecondary.label}</a>
+      </div>`;
+
+    document.getElementById("hero-content").innerHTML = `
+      <span class="badge fade-up">${hero.badge}</span>
+      <h1 class="fade-up fade-up-delay-1" style="margin-top:.75rem;white-space:pre-line;
+        background:linear-gradient(135deg,var(--color-text) 0%,var(--color-text-muted) 100%);
+        -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">
+        ${hero.heading}
+      </h1>
+      <p class="fade-up fade-up-delay-1" style="max-width:580px;margin:1.25rem auto 0;font-size:var(--text-lg)">${hero.subheading}</p>
+      ${heroCtaHTML}
+      ${hero.heroImage ? `<div style="margin-top:3rem"><img src="${hero.heroImage}" alt="Hero" style="border-radius:var(--radius-lg);max-height:480px;width:100%;object-fit:cover"></div>` : ""}
+    `;
+
+    /* Stats */
+    document.getElementById("stats-section").innerHTML = `
+      <div class="container" style="padding-top:var(--section-py)">
+        ${SiteLoader.statsBar(h.stats).replace('<div class="container" style="margin-bottom:var(--section-py)">', '<div>')}
+      </div>`;
+
+    /* Services */
+    document.getElementById("services-header").innerHTML = SiteLoader.sectionHeader({
+      badge: h.services.badge,
+      heading: h.services.heading,
+    });
+    document.getElementById("services-grid").innerHTML = SiteLoader.cardGrid(h.services.items, 3);
+
+    /* Testimonials */
+    document.getElementById("testimonials-header").innerHTML = SiteLoader.sectionHeader({
+      badge: h.testimonials.badge,
+      heading: h.testimonials.heading,
+    });
+    document.getElementById("testimonials-grid").innerHTML = SiteLoader.testimonialGrid(h.testimonials.items);
+
+    /* CTA */
+    document.getElementById("cta-section").innerHTML = SiteLoader.ctaSection(h.cta);
+  </script>
+
+</body>
+</html>

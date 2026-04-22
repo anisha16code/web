@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script src="config.js"></script>
+  <script src="js/config-loader.js"></script>
+</head>
+<body>
+
+  <div id="site-nav-placeholder"></div>
+
+  <main>
+    <!-- Hero -->
+    <section id="hero-section"></section>
+
+    <!-- Blog grid -->
+    <section id="blog-section">
+      <div class="container">
+        <div id="blog-grid"></div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section id="cta-section"></section>
+  </main>
+
+  <div id="site-footer-placeholder"></div>
+
+  <script>
+    SiteLoader.init("blog.html", "Blog");
+
+    const B = window.SITE_CONFIG.blog;
+
+    /* Hero */
+    document.getElementById("hero-section").innerHTML = SiteLoader.pageHero(B.hero);
+
+    /* Posts */
+    document.getElementById("blog-grid").innerHTML = `
+      <div class="grid-3">
+        ${B.posts.map(post => {
+          const imgHTML = post.image
+            ? `<img src="${post.image}" alt="${post.title}">`
+            : "";
+          return `
+            <a href="${post.href}" class="blog-card fade-up">
+              <div class="blog-card-img">${imgHTML}</div>
+              <div class="blog-card-body">
+                <div class="blog-meta">
+                  <span class="blog-category">${post.category}</span>
+                  <span class="blog-date">${post.date}</span>
+                  <span class="blog-read-time">${post.readTime}</span>
+                </div>
+                <h3>${post.title}</h3>
+                <p>${post.excerpt}</p>
+                <span class="blog-read-more">Read article →</span>
+              </div>
+            </a>`;
+        }).join("")}
+      </div>`;
+
+    /* CTA */
+    document.getElementById("cta-section").innerHTML = SiteLoader.ctaSection(window.SITE_CONFIG.home.cta);
+  </script>
+
+</body>
+</html>

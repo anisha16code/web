@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script src="config.js"></script>
+  <script src="js/config-loader.js"></script>
+</head>
+<body>
+
+  <div id="site-nav-placeholder"></div>
+
+  <main>
+    <!-- Hero -->
+    <section id="hero-section"></section>
+
+    <!-- Story -->
+    <section id="story-section">
+      <div class="container">
+        <div id="story-content"></div>
+      </div>
+    </section>
+
+    <!-- Values -->
+    <section id="values-section" style="background:var(--color-surface);border-top:1px solid var(--color-border);border-bottom:1px solid var(--color-border)">
+      <div class="container">
+        <div id="values-header"></div>
+        <div id="values-grid"></div>
+      </div>
+    </section>
+
+    <!-- Team -->
+    <section id="team-section">
+      <div class="container">
+        <div id="team-header"></div>
+        <div id="team-grid"></div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section id="cta-section"></section>
+  </main>
+
+  <div id="site-footer-placeholder"></div>
+
+  <script>
+    SiteLoader.init("about.html", "About");
+
+    const A = window.SITE_CONFIG.about;
+
+    /* Hero */
+    document.getElementById("hero-section").innerHTML = SiteLoader.pageHero(A.hero);
+
+    /* Story */
+    const s = A.story;
+    const imageHTML = s.image
+      ? `<img src="${s.image}" alt="Our story" style="border-radius:var(--radius-lg);width:100%;object-fit:cover;max-height:480px">`
+      : `<div style="aspect-ratio:4/3;border-radius:var(--radius-lg);background:linear-gradient(135deg,color-mix(in srgb,var(--color-primary) 20%,var(--color-surface)),color-mix(in srgb,var(--color-secondary) 20%,var(--color-surface)));display:flex;align-items:center;justify-content:center;font-size:5rem">◈</div>`;
+
+    document.getElementById("story-content").innerHTML = `
+      <div class="grid-2" style="align-items:center;gap:4rem">
+        <div class="fade-up">
+          <h2>${s.heading}</h2>
+          ${A.story.paragraphs.map(p => `<p style="margin-top:1rem">${p}</p>`).join("")}
+        </div>
+        <div class="fade-up">${imageHTML}</div>
+      </div>`;
+
+    /* Values */
+    document.getElementById("values-header").innerHTML = SiteLoader.sectionHeader({
+      badge: A.values.badge,
+      heading: A.values.heading,
+    });
+    document.getElementById("values-grid").innerHTML = `
+      <div class="grid-2">
+        ${A.values.items.map(v => `
+          <div class="value-card fade-up">
+            <div class="value-icon">${v.icon}</div>
+            <div class="value-content">
+              <h3>${v.title}</h3>
+              <p>${v.description}</p>
+            </div>
+          </div>`).join("")}
+      </div>`;
+
+    /* Team */
+    document.getElementById("team-header").innerHTML = SiteLoader.sectionHeader({
+      badge: A.team.badge,
+      heading: A.team.heading,
+    });
+    document.getElementById("team-grid").innerHTML = `
+      <div class="grid-4">
+        ${A.team.members.map(m => {
+          const initials = m.name.split(" ").map(n => n[0]).join("");
+          const avatarHTML = m.avatar ? `<img src="${m.avatar}" alt="${m.name}">` : initials;
+          return `
+            <div class="team-card fade-up">
+              <div class="team-avatar">${avatarHTML}</div>
+              <div class="team-name">${m.name}</div>
+              <div class="team-role">${m.role}</div>
+              <p class="team-bio">${m.bio}</p>
+            </div>`;
+        }).join("")}
+      </div>`;
+
+    /* CTA */
+    const cta = window.SITE_CONFIG.home.cta;
+    document.getElementById("cta-section").innerHTML = SiteLoader.ctaSection(cta);
+  </script>
+
+</body>
+</html>

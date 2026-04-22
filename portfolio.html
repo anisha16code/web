@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script src="config.js"></script>
+  <script src="js/config-loader.js"></script>
+</head>
+<body>
+
+  <div id="site-nav-placeholder"></div>
+
+  <main>
+    <!-- Hero -->
+    <section id="hero-section"></section>
+
+    <!-- Portfolio grid -->
+    <section id="portfolio-section">
+      <div class="container">
+        <div id="filter-pills"></div>
+        <div id="portfolio-grid"></div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section id="cta-section"></section>
+  </main>
+
+  <div id="site-footer-placeholder"></div>
+
+  <script>
+    SiteLoader.init("portfolio.html", "Portfolio");
+
+    const P = window.SITE_CONFIG.portfolio;
+
+    /* Hero */
+    document.getElementById("hero-section").innerHTML = SiteLoader.pageHero(P.hero);
+
+    /* Filters */
+    document.getElementById("filter-pills").innerHTML = `
+      <div class="filter-pills">
+        ${P.filters.map((f, i) => `
+          <button class="filter-pill${i === 0 ? " active" : ""}" data-filter="${f}">${f}</button>
+        `).join("")}
+      </div>`;
+
+    /* Projects */
+    function renderProjects(filter) {
+      const filtered = filter === "All"
+        ? P.projects
+        : P.projects.filter(p => p.category === filter);
+
+      document.getElementById("portfolio-grid").innerHTML = `
+        <div class="grid-3">
+          ${filtered.map(p => {
+            const imgHTML = p.image
+              ? `<img src="${p.image}" alt="${p.title}">`
+              : `<span style="font-size:3rem">◈</span>`;
+            return `
+              <div class="project-card fade-up">
+                <div class="project-card-img">${imgHTML}</div>
+                <div class="project-card-body">
+                  <div class="project-card-tags">
+                    ${p.tags.map(t => `<span class="project-tag">${t}</span>`).join("")}
+                  </div>
+                  <h3>${p.title}</h3>
+                  <p>${p.description}</p>
+                  <a href="${p.link}" class="project-link">View Project →</a>
+                </div>
+              </div>`;
+          }).join("")}
+        </div>`;
+    }
+
+    renderProjects("All");
+
+    document.getElementById("filter-pills").addEventListener("click", e => {
+      const btn = e.target.closest(".filter-pill");
+      if (!btn) return;
+      document.querySelectorAll(".filter-pill").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderProjects(btn.dataset.filter);
+    });
+
+    /* CTA */
+    document.getElementById("cta-section").innerHTML = SiteLoader.ctaSection(window.SITE_CONFIG.home.cta);
+  </script>
+
+</body>
+</html>

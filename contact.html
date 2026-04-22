@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script src="config.js"></script>
+  <script src="js/config-loader.js"></script>
+</head>
+<body>
+
+  <div id="site-nav-placeholder"></div>
+
+  <main>
+    <!-- Hero -->
+    <section id="hero-section"></section>
+
+    <!-- Contact body -->
+    <section id="contact-section">
+      <div class="container">
+        <div class="grid-2" style="gap:4rem;align-items:start">
+          <div id="contact-details"></div>
+          <div id="contact-form"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-placeholder"></div>
+
+  <script>
+    SiteLoader.init("contact.html", "Contact");
+
+    const C = window.SITE_CONFIG.contact;
+
+    /* Hero */
+    document.getElementById("hero-section").innerHTML = SiteLoader.pageHero(C.hero);
+
+    /* Details panel */
+    document.getElementById("contact-details").innerHTML = `
+      <div class="fade-up">
+        <h2 style="font-size:var(--text-h3);margin-bottom:0.5rem">Contact details</h2>
+        <p style="margin-bottom:2rem">Reach out directly or fill in the form and we'll respond within one business day.</p>
+        <div style="display:flex;flex-direction:column;gap:1rem;margin-bottom:2.5rem">
+          ${C.details.map(d => {
+            const inner = `
+              <div class="contact-detail-icon">${d.icon}</div>
+              <div>
+                <div class="contact-detail-label">${d.label}</div>
+                <div class="contact-detail-value">${d.value}</div>
+              </div>`;
+            return d.href
+              ? `<a href="${d.href}" class="contact-detail" style="transition:border-color .2s" onmouseenter="this.style.borderColor='var(--color-primary)'" onmouseleave="this.style.borderColor='var(--color-border)'">${inner}</a>`
+              : `<div class="contact-detail">${inner}</div>`;
+          }).join("")}
+        </div>
+      </div>`;
+
+    /* Form */
+    const serviceOpts = C.serviceOptions
+      .map(s => `<option value="${s}">${s}</option>`).join("");
+    const budgetOpts = C.budgetOptions
+      .map(b => `<option value="${b}">${b}</option>`).join("");
+
+    document.getElementById("contact-form").innerHTML = `
+      <div class="card fade-up" style="border-radius:var(--radius-lg)">
+        <h3 style="margin-bottom:1.5rem">Send us a message</h3>
+        <form id="contact-form-el" ${C.formAction ? `action="${C.formAction}" method="POST"` : ""}>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="fname">First name *</label>
+              <input type="text" id="fname" name="first_name" required placeholder="Alex">
+            </div>
+            <div class="form-group">
+              <label for="lname">Last name *</label>
+              <input type="text" id="lname" name="last_name" required placeholder="Rivera">
+            </div>
+            <div class="form-group">
+              <label for="email">Email *</label>
+              <input type="email" id="email" name="email" required placeholder="alex@example.com">
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone</label>
+              <input type="tel" id="phone" name="phone" placeholder="+1 555 000 0000">
+            </div>
+            <div class="form-group span-2">
+              <label for="service">Service interested in *</label>
+              <select id="service" name="service" required>
+                <option value="" disabled selected>Select a service…</option>
+                ${serviceOpts}
+              </select>
+            </div>
+            <div class="form-group span-2">
+              <label for="budget">Approximate budget</label>
+              <select id="budget" name="budget">
+                <option value="" disabled selected>Select a range…</option>
+                ${budgetOpts}
+              </select>
+            </div>
+            <div class="form-group span-2">
+              <label for="message">Tell us about your project *</label>
+              <textarea id="message" name="message" required placeholder="Describe your project, goals, timeline…"></textarea>
+            </div>
+          </div>
+          <div style="margin-top:1.5rem">
+            <button type="submit" class="btn btn-primary" style="width:100%">Send Message →</button>
+          </div>
+          <div class="form-success" id="form-success">
+            ✓ Message sent! We'll be in touch within one business day.
+          </div>
+        </form>
+      </div>`;
+
+    /* Form submit */
+    document.getElementById("contact-form-el").addEventListener("submit", e => {
+      if (!window.SITE_CONFIG.contact.formAction) {
+        e.preventDefault();
+        const successEl = document.getElementById("form-success");
+        successEl.style.display = "block";
+        e.target.reset();
+        setTimeout(() => { successEl.style.display = "none"; }, 6000);
+      }
+    });
+  </script>
+
+</body>
+</html>

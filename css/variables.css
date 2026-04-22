@@ -1,0 +1,35 @@
+/* Applied dynamically by config-loader.js — do not edit manually */
+:root {
+  --color-primary:       #6C63FF;
+  --color-primary-dark:  #4B44CC;
+  --color-secondary:     #FF6584;
+  --color-bg:            #0D0D1A;
+  --color-surface:       #1A1A2E;
+  --color-surface-light: #252545;
+  --color-text:          #F0F0FF;
+  --color-text-muted:    #9090B0;
+  --color-border:        #2E2E50;
+  --color-success:       #4CAF50;
+  --color-warning:       #FF9800;
+  --color-error:         #F44336;
+
+  --font-heading:  'Sora', system-ui, sans-serif;
+  --font-body:     'Inter', system-ui, sans-serif;
+
+  --text-base:   1rem;
+  --text-sm:     0.875rem;
+  --text-lg:     1.125rem;
+  --text-h1:     clamp(2.5rem, 6vw, 4rem);
+  --text-h2:     clamp(1.8rem, 4vw, 2.8rem);
+  --text-h3:     clamp(1.25rem, 2.5vw, 1.75rem);
+  --text-h4:     1.25rem;
+
+  --leading:     1.7;
+  --tracking:    -0.01em;
+
+  --container:   1200px;
+  --section-py:  100px;
+  --radius:      12px;
+  --radius-lg:   24px;
+  --nav-h:       72px;
+}
